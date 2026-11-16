@@ -109,7 +109,6 @@ router.param('apptid', async(req, res, next, apptid) => {
     req.appointment = appointment
     next();
   } catch(err) {
-    console.log(err);
     res.status(400).send(err.message)
   }
 });
