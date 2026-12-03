@@ -133,8 +133,9 @@ export const getAllPatientsByClientId = async (clientID) => {
 };
 
 export const updatePatientInfo = async (
-  patientID,
-  { lastName, nickname, email, LineUserID, phone }
+  patientId,
+  { lastName, nickname, email, lineUserId, phone },
+  clientId
 ) => {
   /* updating the patient's address is handled by updatePatientAddress from addresses.js */
 
@@ -144,9 +145,9 @@ export const updatePatientInfo = async (
     last_name = '${nickname}',
     nickname = '${lastName}',
     email = '${email}',
-    line_user_id = '${LineUserID}',
+    line_user_id = '${lineUserId}',
     phone = '${phone}'
-  WHERE id = ${patientID}
+  WHERE id = ${patientId} AND client_id = ${clientId}
   RETURNING patient_info.*
   `;
 

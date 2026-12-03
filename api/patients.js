@@ -9,6 +9,7 @@ import {
   createPatient,
   getAllPatientsByClientId,
   getPatientInfoById,
+  updatePatientInfo
 } from "../db/queries/patient_info.js";
 
 import { updateWhichPatientIsClient } from "../db/queries/client_credentials.js";
@@ -24,22 +25,6 @@ router.get("/", async(req, res) => {
     console.log(err);
     res.send(err.message)
   }
-});
-
-router.param("pt", async (req, res, next, id) => {
-  try{
-    const patient = await getPatientInfoById(id, req.client.id)
-    req.patient = patient;
-    req.patienId = patient.patient_id;
-    next();
-  } catch (err) {
-    res.status(404).send(err.message);
-  }
-});
-
-/** Gets a specific patient's information associated with a client */
-router.get("/:pt", (req, res) => {
-  res.send(req.patient);
 });
 
 /** Creates new patient information and associates the information with a specific client. */
@@ -85,3 +70,38 @@ router.post(
     }
   },
 );
+
+router.param("pt", async (req, res, next, id) => {
+  try{
+    const patient = await getPatientInfoById(id, req.client.id)
+    req.patient = patient;
+    req.patientId = patient.patient_id;
+    next();
+  } catch (err) {
+    res.status(404).send(err.message);
+  }
+});
+
+/** Gets a specific patient's information associated with a client */
+router.get("/:pt", (req, res) => {
+  res.send(req.patient);
+});
+
+
+/** Updates patient's contact information */
+router.patch("/:pt", async(req, res) => {
+  try{
+    const {
+      lastName,
+      nickname,
+      email,
+      lineUserId,
+      phone
+    } = req.body;
+
+    const patient = await updatePatientInfo(req.patientId, req.body, req.client.id)
+    res.send(patient);
+  } catch (err) {
+    res.status(404).send(err.message);
+  }
+});
