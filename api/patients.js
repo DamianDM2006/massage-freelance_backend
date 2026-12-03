@@ -52,10 +52,10 @@ router.post(
         nickname: nickname,
         gender: gender,
         addressId: !addressId ? 1 : addressId,
-        email: !email ? null : email,
-        lineId: !lineId ? null : lineId,
-        phone: !phone ? null : phone,
-        birthdate: !birthdate ? null : birthdate,
+        email: !email ? "" : email,
+        lineId: !lineId ? "" : lineId,
+        phone: !phone ? "" : phone,
+        birthdate: !birthdate ? "" : birthdate,
       });
 
       /** Attaches the patient information to a "new" client */

@@ -142,8 +142,8 @@ export const updatePatientInfo = async (
   const sql = `
   UPDATE patient_info
   SET
-    last_name = '${nickname}',
-    nickname = '${lastName}',
+    last_name = '${lastName}',
+    nickname = '${nickname}',
     email = '${email}',
     line_user_id = '${lineUserId}',
     phone = '${phone}'
@@ -156,7 +156,6 @@ export const updatePatientInfo = async (
     if (!patient) throw new Error(`There is no data related to the query`);
     return patient
   } catch (err) {
-    // console.log(`ERROR UPDATING PATIENT INFORMATION:`, err)
     throw err
   }
 };
