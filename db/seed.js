@@ -120,7 +120,6 @@ const seedAppointments = async () => {
       patientID: patientID,
       serviceID: serviceID,
     };
-    // console.log(appointmentData);
 
     await createAppointment(appointmentData);
   }

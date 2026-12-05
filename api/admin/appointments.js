@@ -1,4 +1,11 @@
-/** Will Update appointments once completed.
- *  This will be only done by the therapist, NOT the client/patient.
- */
+import {
+  isAvailable,
+  createAppointment,
+  getAppointmentsByPatientID,
+  getAppointmentsByClientID,
+  getAllAppointments,
+  cancelAppointment,
+  completedAppointment
+} from "../../db/queries/appointments.js";
+
 router.patch('/:id/:appt', async(req, res, next, id) => {});
