@@ -243,3 +243,5 @@ export const cancelAppointment = async (apptId, patientId) => {
     throw err
   }
 };
+
+export const completedAppointment = async () => {};

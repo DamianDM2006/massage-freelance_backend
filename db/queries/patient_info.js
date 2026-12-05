@@ -46,7 +46,7 @@ export const createPatient = async ({
   }
 };
 
-const getClientByPatientId = async (id) => {
+export const getClientByPatientId = async (id) => {
   const sql = `
     SELECT
       patient_info.nickname AS client_name,

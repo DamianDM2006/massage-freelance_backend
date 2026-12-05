@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS appointments CASCADE;
 DROP TABLE IF EXISTS patient_info CASCADE;
 DROP TABLE IF EXISTS client_credentials CASCADE;
+DROP TABLE IF EXISTS therapists CASCADE;
 DROP TABLE IF EXISTS addresses;
 DROP TABLE IF EXISTS services;
 
@@ -30,6 +31,22 @@ CREATE TABLE addresses (
     provence_state,
     postal_code   
   )
+);
+
+CREATE TABLE therapists (
+  id SERIAL PRIMARY KEY,
+  user_name VARCHAR(50) UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  first_name VARCHAR(30),
+  nickname VARCHAR(30) NOT NULL,
+  last_name VARCHAR(35) NOT NULL,
+  gender VARCHAR(10) NOT NULL,
+  phone VARCHAR(20),
+  email VARCHAR(100),
+  line_user_id VARCHAR(50),
+  address_id INT REFERENCES addresses(id),
+  birthdate DATE,
+  admin BOOLEAN NOT NULL DEFAULT false
 );
 
 CREATE TABLE client_credentials (

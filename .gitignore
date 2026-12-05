@@ -13,6 +13,7 @@ dist
 dist-ssr
 *.local
 notepad.txt
+NOTES.md
 test.js
 
 # Editor directories and files
