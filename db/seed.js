@@ -6,6 +6,7 @@ import { createPatient } from "./queries/patient_info.js";
 import { createService } from "./queries/services.js";
 import { createClientCreds, updateWhichPatientIsClient } from "./queries/client_credentials.js";
 import { createAppointment } from "./queries/appointments.js";
+import { createTherapist } from "./queries/therapists.js";
 
 const seedAddresses = async () => {
   const defaultAddress = {
@@ -125,10 +126,29 @@ const seedAppointments = async () => {
   }
 };
 
+const seedTherapist = async () => {
+  const newTherapist = {
+    userName: 'Chanpen',
+    password: 'Chanpen',
+    firstName: 'Chanpen',
+    nickname: 'Pen',
+    lastName: 'Martinez',
+    gender: 'female',
+    phone: '',
+    email: '',
+    lineId: '',
+    addressId: 1,
+    birthdate: '1984-07-31',
+    admin: true
+  };
+  await createTherapist(newTherapist);
+};
+
 await db.connect();
 await seedServices();
 await seedClients();
 await seedAddresses();
 await seedPatients();
 await seedAppointments();
+await seedTherapist();
 await db.end();

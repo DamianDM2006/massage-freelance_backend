@@ -1,8 +1,29 @@
+import express from "express";
+const router = express.Router();
+export default router;
+
+import requireTherapist from  "../../middleware/requireTherapist.js";
+import requireAdmin from "../../middleware/requireAdmin.js";
+import requireBody from "../../middleware/requireBody.js";
+
 import {
   createPatient,
   getAllPatients,
-  getAllPatientsByClientId,
   updatePatientInfo,
   getPatientInfoById,
   getClientByPatientId
 } from "../../db/queries/patient_info.js";
+
+router.use(requireTherapist);
+
+// POST creates a new patient
+
+// GETS all patients
+
+// GETS a specific patient
+
+// GETS the client of a specific  patient
+
+// PATCH updates a specific patient's contact information
+
+

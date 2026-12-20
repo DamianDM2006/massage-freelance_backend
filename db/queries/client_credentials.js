@@ -76,12 +76,9 @@ export const getClientById = async (id) => {
   `;
 
   try {
-    const {
-      rows: [client],
-    } = await db.query(sql);
+    const { rows: [client] } = await db.query(sql);
     return client;
   } catch (err) {
-    // console.log(`ERROR GETTING CLIENT BY ID:`, err);
     throw err
   }
 };

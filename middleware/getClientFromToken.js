@@ -7,19 +7,15 @@ const getUserFromToken = async (req, res, next) => {
   if (!authorization || !authorization.startsWith("Bearer ")) return next();
 
   const token = authorization.split(' ')[1];
-  // console.log(`token:`, token);
 
   try {
     const decoded = jwt.verify(token, secretKey);
-    // console.log(`decoded:`, decoded);
 
     const client = await getClientById(decoded.id);
-    // console.log(`client:`, client);
 
     req.client = client;
     next();
   } catch (err) {
-    // console.log(err);
     res.status(401).send(err.message);
   }
 };
