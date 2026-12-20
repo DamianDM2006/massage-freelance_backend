@@ -19,6 +19,14 @@ router.use(requireTherapist);
 // POST creates a new patient
 
 // GETS all patients
+router.get("/", async(req, res) => {
+  try {
+    const patients = await getAllPatients()
+  } catch(err) {
+    console.log(err);
+    res.send(err.message)
+  }
+});
 
 // GETS a specific patient
 

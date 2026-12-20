@@ -13,7 +13,7 @@ import getTherapistFromToken from "./middleware/getTherapistFromToken.js";
 import adminAppointmentsRouter from "./api/admin/appointments.js";
 import adminClientsRouter from "./api/admin/clients.js";
 import adminPatientsRouter from "./api/admin/patients.js";
-import adminServicesRouter from "./api/admin/services.js";
+// import adminServicesRouter from "./api/admin/services.js";
 import adminTherapistsRouter from "./api/admin/therapists.js";
 
 // const allowedOrigins = [
@@ -29,12 +29,12 @@ app.use('/api/addresses', addressesRouter);
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/clients', clientsRouter);
 app.use('/api/patients', patientsRouter);
-app.use('/api/services', servicesRouter);
+// app.use('/api/services', servicesRouter);
 
 app.use('/api/admin/appointments', adminAppointmentsRouter);
 app.use('/api/admin/clients', adminClientsRouter);
 app.use('/api/admin/patients', adminPatientsRouter);
-app.use('/api/admin/services', adminServicesRouter);
+// app.use('/api/admin/services', adminServicesRouter);
 app.use('/api/admin/therapists', adminTherapistsRouter);
 
 app.use((err, req, res, next) => {

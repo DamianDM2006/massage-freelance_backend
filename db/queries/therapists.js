@@ -16,7 +16,6 @@ export const createTherapist = async({
   admin
 }) => {
   const hashPass = await bcrypt.hash(password, 10);
-  console.log(`hashPass:`, hashPass);
   const sql = `
     INSERT INTO therapists (
     user_name,
@@ -70,7 +69,6 @@ export const getTherapistByLogin = async({ userName, password }) => {
 
     return therapist;
   } catch(err) {
-    console.log(`ERROR GETTING THERAPIST BY LOGIN:`, err);
     throw err
   }
 };

@@ -7,7 +7,6 @@ const secretKey = process.env.JWT_SECRET;
 import jwt from "jsonwebtoken";
 import requireBody from "../middleware/requireBody.js";
 import requireAuth from "../middleware/requireAuth.js";
-// import getUserFromToken from "../middleware/getClientFromToken.js";
 
 import { getClientByLogin, createClientCreds } from "../db/queries/client_credentials.js";
 
