@@ -46,7 +46,8 @@ CREATE TABLE therapists (
   line_user_id VARCHAR(50),
   address_id INT REFERENCES addresses(id),
   birthdate DATE,
-  admin BOOLEAN NOT NULL DEFAULT false
+  admin BOOLEAN NOT NULL DEFAULT false,
+  CONSTRAINT unique_therapist UNIQUE (last_name, nickname, birthdate)
 );
 
 CREATE TABLE client_credentials (
