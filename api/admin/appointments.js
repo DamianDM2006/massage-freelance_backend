@@ -2,7 +2,6 @@ import express from "express";
 const router = express.Router();
 export default router;
 
-import requireTherapist from "../../middleware/requireTherapist.js";
 import requireAdmin from "../../middleware/requireAdmin.js";
 import requireBody from "../../middleware/requireBody.js";
 
@@ -16,15 +15,11 @@ import {
   completedAppointment
 } from "../../db/queries/appointments.js";
 
-router.use(requireTherapist);
+router.use(requireAdmin);
 
 // GETS all appointments (requiresAdmin)
 
 // GETS all FUTURE appointments (requireAdmin)
-
-// GETS all appointments of THERAPIST
-
-// GETS all FUTURE appointments of THERAPIST
 
 // GETS all appointments of a specific PATIENT (requireAdmin)
 

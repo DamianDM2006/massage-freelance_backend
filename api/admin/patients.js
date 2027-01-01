@@ -2,7 +2,6 @@ import express from "express";
 const router = express.Router();
 export default router;
 
-import requireTherapist from  "../../middleware/requireTherapist.js";
 import requireAdmin from "../../middleware/requireAdmin.js";
 import requireBody from "../../middleware/requireBody.js";
 
@@ -14,7 +13,7 @@ import {
   getClientByPatientId
 } from "../../db/queries/patient_info.js";
 
-router.use(requireTherapist);
+router.use(requireAdmin);
 
 // POST creates a new patient
 
