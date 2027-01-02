@@ -91,4 +91,52 @@ export const updateTherapistInfo = async() => {
   /** updates last_name, nickname, address_id, phone, email, line_user_id */
 };
 
-export const udateTherapistPass = async() => {};
+export const udateTherapistPassword = async() => {};
+
+export const createScheduleByTherapistId = async(id, schedule) => {
+  const jsonSchedule = JSON.stringify(schedule);
+  try {
+    const sql = `
+      INSERT INTO therapist_schedules (
+        therapist_id,
+        day_of_week,
+        start_time,
+        end_time
+      )
+      SELECT
+       ${id} AS therapist_id,
+       s.day::SMALLINT AS day_of_week,
+       (s.times->>'start')::TIME AS start_time,
+       (s.times->>'end')::TIME AS end_time
+      FROM jsonb_each('${jsonSchedule}'::jsonb)
+      AS s(day, times)
+      ON CONFLICT (therapist_id, day_of_week)
+      DO UPDATE SET
+        start_time = EXCLUDED.start_time,
+        end_time = EXCLUDED.end_time
+    `;
+
+    const { rows: [therapistSchedule]} = await db.query(sql);
+    return therapistSchedule;
+  } catch(err) {
+    throw err
+  }
+};
+
+export const getScheduleByTherapistId = async(id) => {
+  try {
+    const sql = `
+      SELECT
+        therapist_id,
+        TO_CHAR(TO_DATE(day_of_week::text, 'ID'), 'Day') AS day_name,
+        start_time,
+        end_time
+      FROM therapist_schedules
+      WHERE therapist_id = ${id}
+      ORDER BY day_of_week
+    `;
+  } catch(err) {
+    console.log(`ERROR GETTING THERAPIST SCHEDULE:`, err);
+    throw err
+  }
+};

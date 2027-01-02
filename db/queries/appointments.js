@@ -244,4 +244,6 @@ export const cancelAppointment = async (apptId, patientId) => {
   }
 };
 
-export const completedAppointment = async () => {};
+//export const completedAppointment = async () => {};
+
+//export const getFutureAppsByTherapistId = async (id) => {};

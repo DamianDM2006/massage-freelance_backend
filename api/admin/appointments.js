@@ -12,7 +12,7 @@ import {
   getAppointmentsByClientID,
   getAllAppointments,
   cancelAppointment,
-  completedAppointment
+  // completedAppointment
 } from "../../db/queries/appointments.js";
 
 router.use(requireAdmin);

@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS appointments CASCADE;
 DROP TABLE IF EXISTS patient_info CASCADE;
 DROP TABLE IF EXISTS client_credentials CASCADE;
+DROP TABLE IF EXISTS therapist_schedules CASCADE;
 DROP TABLE IF EXISTS therapists CASCADE;
 DROP TABLE IF EXISTS addresses;
 DROP TABLE IF EXISTS services;
@@ -50,6 +51,16 @@ CREATE TABLE therapists (
   CONSTRAINT unique_therapist UNIQUE (last_name, nickname, birthdate)
 );
 
+CREATE TABLE therapist_schedules (
+  id SERIAL PRIMARY KEY,
+  therapist_id INT NOT NULL REFERENCES therapists(id) ON DELETE CASCADE,
+  day_of_week SMALLINT NOT NULL CHECK (day_of_week BETWEEN 1 AND 7),
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  CONSTRAINT valid_shift CHECK (end_time > start_time),
+  CONSTRAINT unique_therapist_day UNIQUE (therapist_id, day_of_week)
+);
+
 CREATE TABLE client_credentials (
   id SERIAL PRIMARY KEY,
   user_name VARCHAR(30) UNIQUE NOT NULL,
@@ -85,3 +96,6 @@ CREATE TABLE appointments (
 
 ALTER TABLE client_credentials
 ADD COLUMN patient_id INT UNIQUE REFERENCES patient_info(id);
+
+ALTER TABLE appointments
+ADD COLUMN therapist_id INT REFERENCES therapists(id);

@@ -13,7 +13,7 @@ import {
   createTherapist,
   getTherapistByLogin,
   updateTherapistInfo,
-  udateTherapistPass
+  udateTherapistPassword
 } from "../../db/queries/therapists.js";
 
 //  Logs in an existing therapist
@@ -40,6 +40,7 @@ router.post('/login', requireBody(["userName", "password"]), async(req, res, nex
 
 router.use(requireAdmin);
 
+// POST creates a new Therapist
 router.post('/create', requireBody(["lastName", "nickname", "gender"]), async(req, res, next) => {
   try {
     const {
@@ -78,3 +79,5 @@ router.post('/create', requireBody(["lastName", "nickname", "gender"]), async(re
     next()
   }
 });
+
+// POST creates a Therapist's schedule

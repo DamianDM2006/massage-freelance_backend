@@ -6,7 +6,7 @@ import { createPatient } from "./queries/patient_info.js";
 import { createService } from "./queries/services.js";
 import { createClientCreds, updateWhichPatientIsClient } from "./queries/client_credentials.js";
 import { createAppointment } from "./queries/appointments.js";
-import { createTherapist } from "./queries/therapists.js";
+import { createTherapist, createScheduleByTherapistId } from "./queries/therapists.js";
 
 const seedAddresses = async () => {
   const defaultAddress = {
@@ -51,26 +51,26 @@ const seedPatients = async () => {
     const gender = faker.person.sex();
     const firstName = faker.person.firstName(gender);
     const lastName = faker.person.lastName();
-    const addressID = Math.floor(Math.random() * 3) + 2;
-    const clientID = Math.floor(Math.random() * 3) + 1;
+    const addressId = Math.floor(Math.random() * 3) + 2;
+    const clientId = Math.floor(Math.random() * 3) + 1;
     const email = faker.internet.email({ firstName: firstName });
     const phone = faker.phone.number({ style: "international" });
 
     const patient = {
-      clientID: clientID,
+      clientId: clientId,
       firstName: firstName,
       lastName: lastName,
       nickname: firstName,
       gender: gender,
-      addressID: addressID,
+      addressId: addressId,
       email: email,
-      lineID: "none",
+      lineId: '',
       phone: phone,
-      birthdate: birthdate,
+      birthdate: birthdate
     };
 
     await createPatient(patient);
-    await updateWhichPatientIsClient(clientID, i);
+    await updateWhichPatientIsClient(clientId, i);
   };
 };
 
@@ -88,8 +88,8 @@ const seedServices = async () => {
 
 const seedClients = async () => {
   for (let i = 1; i <= 3; i++) {
-    const userName = `TESTING_client${i}`;
-    const password = `PASSWORD${i}Test`;
+    const userName = `Chanpen${i}`;
+    const password = `Chanpen${i}`;
     const newClient = {
       userName: userName,
       password: password,
@@ -118,8 +118,8 @@ const seedAppointments = async () => {
       date: date,
       startTime: time,
       endTime: increasedTime,
-      patientID: patientID,
-      serviceID: serviceID,
+      patientId: patientID,
+      serviceId: serviceID,
     };
 
     await createAppointment(appointmentData);
@@ -144,6 +144,16 @@ const seedTherapist = async () => {
   await createTherapist(newTherapist);
 };
 
+const seedTherapistSchedule = async () => {
+  const schedule = {};
+  for (let d = 1; d < 6; d++) {
+    const start = `09:00`;
+    const end = `17:00`;
+    schedule[`${d}`] = {start: start, end: end};
+  };
+  await createScheduleByTherapistId(1, schedule);
+};
+
 await db.connect();
 await seedServices();
 await seedClients();
@@ -151,4 +161,5 @@ await seedAddresses();
 await seedPatients();
 await seedAppointments();
 await seedTherapist();
+await seedTherapistSchedule();
 await db.end();
